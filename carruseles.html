@@ -49,16 +49,34 @@ em{font-style:normal}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
 .grid div{aspect-ratio:4/5;background:var(--noche);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Montserrat;font-weight:800;font-size:clamp(8px,2.3vw,12px);text-transform:uppercase;padding:6px;border-bottom:3px solid}
 .pend li{margin:6px 0}
+
+.sw{position:sticky;top:0;z-index:5;background:#0B1120ee;padding:10px 0;margin:0 -18px;display:flex;gap:8px;justify-content:center;border-bottom:1px solid #243256}
+.sw button{font:600 14px Montserrat,sans-serif;color:#C9CFDC;background:#16213A;border:1px solid #3A4A72;border-radius:999px;padding:9px 16px;cursor:pointer}
+.sw button[aria-pressed=true]{background:#F4EFE6;color:#16213A;border-color:#F4EFE6}
+body.b .slide{border-color:transparent;color:#16213A}
+body.b .fam .slide,body.b .slide.fam{background:var(--fam)}
+body.b .slide.civ{background:var(--civ)}
+body.b .slide.amp{background:var(--amp)}
+body.b .slide .tag,body.b .slide .q em,body.b .slide .t,body.b .slide .cuerpo,body.b .slide .cuerpo b,body.b .slide .q,body.b .slide .num,body.b .slide .aviso,body.b .slide .fuente{color:#16213A}
+body.b .slide .num,body.b .slide .aviso,body.b .slide .fuente{opacity:.85}
+body.b .slide .line{background:#16213A}
+body.b .slide .mono{border-color:#16213A;color:#16213A}
+body.b .slide svg.ico{stroke:#16213A;opacity:.12}
+body.b .slide .ico path{stroke:#16213A}
+body.b .grid div{color:#16213A;background:var(--c);border-bottom-color:transparent}
+.estilo-info{font-size:14px;color:#C9C3B8;text-align:center;margin:8px 0 0}
 </style>
 </head>
 <body>
 <main>
 <h1>Primeras 8 piezas para Instagram</h1>
 <p class="sub">Borrador para que las mires, Alejandra. Cada pieza es un carrusel: deslizá hacia el costado para ver todas las placas.</p>
+<div class="sw" role="group" aria-label="Elegir estilo"><button id="bA" aria-pressed="true">Estilo A · fondo azul</button><button id="bB" aria-pressed="false">Estilo B · fondo de color</button></div>
+<p class="estilo-info" id="einfo">Mirás las mismas 8 piezas en los dos estilos: tocá los botones de arriba para cambiar.</p>
 <div class="nota">
 <b>Qué hay que mirar:</b>
 <ol style="margin:8px 0 0;padding-left:20px">
-<li>¿Los colores y el diseño te gustan así?</li>
+<li>¿Cuál de los dos estilos te gusta más (A azul, B color entero)? Podemos incluso mezclarlos.</li>
 <li>¿Los textos suenan a vos? Marcame lo que cambiarías.</li>
 <li>¿Los datos jurídicos están bien para vos? Los verifiqué contra el Código Civil y Comercial y la Ley de Contrato de Trabajo, pero la que firma sos vos.</li>
 </ol>
@@ -137,6 +155,9 @@ const P=[
  f:'Ley de Contrato de Trabajo 20.744, art. 256.'}
 ];
 
+const bA=document.getElementById('bA'),bB=document.getElementById('bB');
+function est(b){document.body.classList.toggle('b',b);bA.setAttribute('aria-pressed',!b);bB.setAttribute('aria-pressed',b);try{history.replaceState(null,'',b?'#b':'#a')}catch(e){}}
+bA.onclick=()=>est(false);bB.onclick=()=>est(true);if(location.hash=='#b')est(true);
 const piezas=document.getElementById('piezas');
 const grilla=document.getElementById('grilla');
 P.forEach((p,i)=>{
@@ -151,10 +172,10 @@ P.forEach((p,i)=>{
   h+='</div></div>';
   piezas.insertAdjacentHTML('beforeend',h);
   const col={fam:'#D9C3A0',civ:'#8FAE94',amp:'#D8A7B1'}[p.c];
-  grilla.insertAdjacentHTML('beforeend','<div style="border-color:'+col+'">'+p.t+'</div>');
+  grilla.insertAdjacentHTML('beforeend','<div style="border-color:'+col+'" data-c="'+col+'">'+p.t+'</div>');
 });
 // la fuente en las placas con fuente general: se muestra en la última placa de contenido
-const bio='Familia · Sucesiones · Amparos de salud · Laboral\nDon Torcuato, Tigre y online\nCASI T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714\nWhatsApp 👇';
+document.querySelectorAll('.grid div').forEach(d=>d.style.setProperty('--c',d.dataset.c));const bio='Familia · Sucesiones · Amparos de salud · Laboral\nDon Torcuato, Tigre y online\nCASI T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714\nWhatsApp 👇';
 document.getElementById('bio').textContent=bio;
 document.getElementById('biacount').textContent=bio.length+' de 150 caracteres';
 </script>
