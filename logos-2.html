@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandra Gil · Logos (borrador)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&family=Inter:wght@400;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@600;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#16213A;--hueso:#F4EFE6;--fam:#D9C3A0;--civ:#8FAE94;--amp:#D8A7B1}
+*{box-sizing:border-box}
+body{margin:0;background:#0B1120;color:var(--hueso);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3,.tag,.t{font-family:Montserrat,system-ui,sans-serif}
+h1{font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.15;margin:0 0 10px}
+h2{font-size:20px;margin:48px 0 4px}
+p{margin:0 0 12px}.sub{color:#C9C3B8}
+.nota{background:#1A2644;border:1px solid #2C3A5E;border-radius:12px;padding:14px 16px;margin:18px 0;color:#DDD8CD;font-size:15px}
+.pieza{margin:34px 0 8px}
+.pieza h3{font-size:16px;margin:0 0 8px;font-weight:600;color:#C9CFDC}
+.pieza h3 b{color:var(--hueso)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{height:6px}.car::-webkit-scrollbar-thumb{background:#2C3A5E;border-radius:3px}
+.slide{flex:0 0 min(86vw,420px);aspect-ratio:4/5;scroll-snap-align:center;background:var(--noche);border-radius:10px;position:relative;overflow:hidden;padding:9% 9% 14%;display:flex;flex-direction:column;justify-content:center;container-type:inline-size;border:1px solid #243256}
+.slide svg.ico{position:absolute;right:10%;bottom:9%;width:80%;opacity:.1;pointer-events:none}
+.tag{position:absolute;top:6.5%;left:9%;font-size:3.2cqw;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
+.num{position:absolute;top:6.5%;right:9%;font-size:3.2cqw;color:#8A93A8;font-family:Montserrat,sans-serif}
+.t{font-weight:800;text-transform:uppercase;line-height:1.12;font-size:9.2cqw;margin:0 0 4cqw}
+.portada .t{font-size:11cqw}
+.q{font-size:5.4cqw;font-weight:400;line-height:1.35;color:#E6E0D3}
+.line{height:2px;width:22cqw;margin:0 0 5cqw}
+.cuerpo{font-size:5cqw;line-height:1.42;color:#EAE5D9;margin:0}
+.cuerpo b{color:#fff}
+.cuerpo + .cuerpo{margin-top:3.4cqw}
+.fuente{position:absolute;left:9%;right:20%;bottom:6.5%;font-size:3.3cqw;color:#A9B1C4;line-height:1.3}
+.mono{position:absolute;right:6%;bottom:5%;width:11cqw;height:11cqw;border:1.5px solid var(--hueso);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:4cqw;letter-spacing:.04em}
+.cierre .t{font-size:8cqw}
+.aviso{font-size:3.9cqw;color:#CFC9BC;margin-top:4cqw;line-height:1.4}
+.fam .tag,.fam .q em{color:var(--fam)}.fam .line{background:var(--fam)}
+.civ .tag,.civ .q em{color:var(--civ)}.civ .line{background:var(--civ)}
+.amp .tag,.amp .q em{color:var(--amp)}.amp .line{background:var(--amp)}
+em{font-style:normal}
+.perfil{display:grid;gap:18px;grid-template-columns:1fr;margin-top:12px}
+.ig{background:#101830;border:1px solid #243256;border-radius:14px;padding:18px}
+.ig .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.av{width:68px;height:68px;border:2px solid var(--hueso);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:600;background:var(--noche)}
+.ig .n{font-weight:700}.ig .u{color:#8A93A8;font-size:14px}
+.ig pre{font-family:inherit;white-space:pre-wrap;margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
+.pend li{margin:6px 0}
+
+.sw{position:sticky;top:0;z-index:5;background:#0B1120ee;padding:10px 0;margin:0 -18px;display:flex;gap:8px;justify-content:center;border-bottom:1px solid #243256}
+.sw button{font:600 14px Montserrat,sans-serif;color:#C9CFDC;background:#16213A;border:1px solid #3A4A72;border-radius:999px;padding:9px 16px;cursor:pointer}
+.sw button[aria-pressed=true]{background:#F4EFE6;color:#16213A;border-color:#F4EFE6}
+body.a .fam .ico,body.a .slide.fam svg.ico{stroke:var(--fam);opacity:.16}
+body.a .slide.civ svg.ico{stroke:var(--civ);opacity:.16}
+body.a .slide.amp svg.ico{stroke:var(--amp);opacity:.16}
+body.b .slide{border-color:transparent;color:#16213A}
+body.b .fam .slide,body.b .slide.fam{background:var(--fam)}
+body.b .slide.civ{background:var(--civ)}
+body.b .slide.amp{background:var(--amp)}
+body.b .slide .tag,body.b .slide .q em,body.b .slide .t,body.b .slide .cuerpo,body.b .slide .cuerpo b,body.b .slide .q,body.b .slide .num,body.b .slide .aviso,body.b .slide .fuente{color:#16213A}
+body.b .slide .num,body.b .slide .aviso,body.b .slide .fuente{opacity:.85}
+body.b .slide .line{background:#16213A}
+body.b .slide .mono{border-color:#16213A;color:#16213A}
+body.b .slide svg.ico{stroke:#16213A;opacity:.12}
+body.b .slide .ico path{stroke:#16213A}
+.estilo-info{font-size:14px;color:#C9C3B8;text-align:center;margin:8px 0 0}
+.grid .slide{flex:none;width:100%;border-radius:0;border:0;pointer-events:none}
+.grid .num{display:none}
+body.c .slide .tag,body.c .slide .q em{color:#F4EFE6}
+body.c .slide .line{background:#F4EFE6}
+body.c .slide .mono{border-color:#F4EFE6;color:#F4EFE6}
+body.c .slide svg.ico{stroke:#F4EFE6;opacity:.07}
+
+.logos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.lg{background:#16213A;border:1px solid #243256;border-radius:12px;padding:14px 14px 16px;color:#F4EFE6}
+.lg .cap{font:600 13px Montserrat,sans-serif;color:#C9CFDC;margin:0 0 10px}.lg .cap b{color:#F4EFE6}
+.lg .fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lg .lock{flex:1;min-width:0;overflow:hidden;min-height:150px;display:flex;align-items:center;justify-content:center;background:#101830;border-radius:8px;padding:14px 10px}
+.lg .av2{flex:none;width:84px;height:84px;border-radius:50%;background:#16213A;border:1px solid #3A4A72;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lg .av2 .mk2{transform:scale(.8)}
+.lg .nota2{font-size:13px;color:#B9B3A6;margin:10px 0 0;line-height:1.4}
+.lockv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7em}
+.lockh{display:flex;align-items:center;gap:.9em}
+.nm{font-family:Cinzel,serif;font-weight:500;letter-spacing:.24em;font-size:1em;line-height:1.2;white-space:nowrap}
+.rl{font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:.42em;font-size:.58em;color:#C9C3B8;margin-top:.35em;white-space:nowrap}
+.hr{height:1px;background:#F4EFE6;opacity:.7;width:100%}
+.mk{display:inline-flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:600;line-height:1}
+.mk.sq{width:2.7em;height:2.7em;border:1.5px solid #F4EFE6;font-size:1.15em;letter-spacing:.06em;outline:1px solid rgba(244,239,230,.5);outline-offset:3px}
+.mk.ci{width:3em;height:3em;border-radius:50%;border:1.5px solid #F4EFE6;box-shadow:0 0 0 3px #101830,0 0 0 4px rgba(244,239,230,.55);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35em}
+.mk.pl{font-family:"Playfair Display",serif;font-weight:500;font-size:2.3em;letter-spacing:.02em}
+.mk.bar{font-size:1.9em;gap:.35em;letter-spacing:.02em}
+.mk.bar i{width:1px;height:1.3em;background:#F4EFE6;opacity:.8}
+.mk.di{width:2.4em;height:2.4em;border:1.5px solid #F4EFE6;transform:rotate(45deg);margin:.5em}
+.mk.di span{transform:rotate(-45deg);font-size:1em;letter-spacing:.04em}
+.mk.mo{font-family:Montserrat,sans-serif;font-weight:800;font-size:2.3em;letter-spacing:-.03em}
+.mkcol{display:flex;gap:.5em;align-items:center}
+.tres{display:flex;gap:.25em;margin-top:.35em}.tres b{width:1.6em;height:.2em;display:block}
+.nm2{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.14em;font-size:1.5em;line-height:1.05;text-transform:uppercase}
+.nm3{font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.16em;font-size:.95em;line-height:1.25;text-transform:uppercase}
+.nm4{font-family:"Playfair Display",serif;font-weight:500;font-size:1.5em;letter-spacing:.01em}
+.lockh{font-size:.85em}.lockh .nm{white-space:normal;letter-spacing:.16em}.lockh .rl{letter-spacing:.3em}
+.slide.fam{--ac:var(--fam)}.slide.civ{--ac:var(--civ)}.slide.amp{--ac:var(--amp)}
+body.a .slide::before{content:"";position:absolute;left:0;right:0;top:0;height:20%;background:var(--ac)}
+body.a .slide{padding-top:27%}
+body.a .slide .tag{top:7.2%;color:#16213A;font-weight:600}
+body.a .slide .num{top:7.2%;color:#16213A;opacity:.8}
+body.a .slide .mono{background:var(--ac);border-color:var(--ac);color:#16213A;font-weight:800}
+body.a .slide .t{letter-spacing:.005em}
+body.a .slide .line{width:12cqw;height:3px}
+body.a .slide .cuerpo{border-left:2px solid var(--ac);padding-left:4cqw}
+.stk{display:inline-flex;flex-direction:column;align-items:center;border:1.5px solid #F4EFE6;padding:.3em .75em;font-family:Cinzel,serif;font-weight:600;font-size:1.7em;line-height:1}
+.stk u{display:block;width:100%;height:1px;background:#F4EFE6;margin:.22em 0}
+.plaque{border:1.5px solid #F4EFE6;outline:1px solid rgba(244,239,230,.5);outline-offset:3px;padding:.9em 1.3em;text-align:center;display:inline-block}
+.plaque .ag{font-family:Cinzel,serif;font-weight:600;font-size:1.9em;letter-spacing:.08em;line-height:1}
+.plaque .hr{margin:.6em auto;width:60%}
+.lg .av3{flex:none;width:84px;height:84px;border-radius:50%;background:#16213A;border:1px solid #3A4A72;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fr{font-family:Fraunces,serif;font-weight:600;letter-spacing:.005em}
+.nu{font-family:Nunito,sans-serif;font-weight:800}
+.sg{font-family:"Dancing Script",cursive;font-weight:600}
+.ronda{font:800 20px Montserrat,sans-serif;margin:40px 0 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.chips a{font:600 13px Montserrat,sans-serif;color:#C9CFDC;border:1px solid #3A4A72;border-radius:999px;padding:7px 13px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Logos para Alejandra Gil</h1>
+<p class="sub">Dos familias de logos. Cada uno se ve completo (izquierda) y recortado en círculo, como la foto de perfil de Instagram (derecha). Elegí 2 o 3.</p>
+<div class="chips"><a href="#r0">1 y 5 · Favoritos</a><a href="#r2">9–16 · Estudio grande, formal</a><a href="#r3">17–24 · Cercanos, con color</a></div>
+<div class="nota">Una aclaración de ética: los logos se ven institucionales, pero ninguno dice «y asociados» ni «equipo». No se puede sugerir una estructura que no existe.</div>
+<div id="out"></div>
+</main>
+<script>
+const H='#F4EFE6';
+function laurel(inner,sz){let l='';for(let k=0;k<8;k++){const th=(120+k*15)*Math.PI/180;const x=50+41*Math.cos(th),y=50-41*Math.sin(th);const rot=-(120+k*15+90)+28;l+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="6.2" ry="2.4" transform="rotate('+rot.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';const x2=100-x;const rot2=-rot+180;l+='<ellipse cx="'+x2.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="6.2" ry="2.4" transform="rotate('+(-rot).toFixed(1)+' '+x2.toFixed(1)+' '+y.toFixed(1)+')"/>';}
+ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" fill="none" stroke="'+H+'" stroke-width="1.3" stroke-linejoin="round">'+l+'<text x="50" y="58" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="26" fill="'+H+'" stroke="none">'+inner+'</text></svg>';}
+const TEMPLO='<svg width="__" height="__" viewBox="0 0 100 92" fill="none" stroke="'+H+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32 50 8l42 24Z"/><path d="M14 38H86M14 42H86"/><path d="M24 46v30M41 46v30M59 46v30M76 46v30"/><path d="M12 80H88M6 86H94"/></svg>';
+const temp=s=>TEMPLO.replace(/__/g,s);
+const CASA=(s)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" fill="none" stroke="#D9C3A0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48 50 14l40 34"/><path d="M20 42v44h60V42"/><text x="50" y="72" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="26" fill="'+H+'" stroke="none">AG</text></svg>';
+const BURB=(s)=>'<svg width="'+s+'" height="'+(s*.96)+'" viewBox="0 0 100 96" ><path d="M14 8H86A10 10 0 0 1 96 18V60A10 10 0 0 1 86 70H46L26 90V70H14A10 10 0 0 1 4 60V18A10 10 0 0 1 14 8Z" fill="#D9C3A0"/><text x="50" y="49" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="30" fill="#16213A">AG</text></svg>';
+const VENN=(s)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100"><g fill-opacity=".85"><circle cx="36" cy="38" r="24" fill="#D9C3A0"/><circle cx="64" cy="38" r="24" fill="#8FAE94"/><circle cx="50" cy="62" r="24" fill="#D8A7B1"/></g><text x="50" y="52" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="21" fill="#16213A">AG</text></svg>';
+const nm=(c,s)=>'<div class="nm" style="font-size:'+(s||1)+'em">'+c+'</div>';
+const RL='<div class="rl">ABOGADA</div>';
+const USA=[
+ {n:'Sello con regla',d:'El sello cuadrado del logo 1, más robusto, con una línea vertical y el nombre al costado. Es el formato típico de las firmas grandes.',av:11,
+  m:'<span class="mk sq" style="font-size:1.6em">AG</span>',
+  lock:'<div class="lockh"><span class="mk sq" style="font-size:1.5em">AG</span><div style="border-left:1px solid rgba(244,239,230,.4);padding-left:.9em">'+nm('ALEJANDRA<br>GIL',1)+RL+'</div></div>'},
+ {n:'Apellido protagonista',d:'Como las firmas que llevan el apellido en grande. «GIL» arriba, nombre y profesión en chico.',av:15,
+  m:'<span class="mk ci" style="font-size:1.45em;font-family:Cinzel,serif">G</span>',
+  lock:'<div class="lockv" style="gap:.5em"><div class="rl" style="letter-spacing:.5em;margin:0;font-size:.62em">ALEJANDRA</div><div class="nm" style="font-size:3em;letter-spacing:.38em;margin-right:-.38em">GIL</div><div class="hr" style="width:70%"></div><div class="rl" style="margin:0">ABOGADA</div></div>'},
+ {n:'Monograma apilado',d:'La A sobre la G separadas por una regla, dentro de un marco. Variante del logo 5, más compacta.',av:11,
+  m:'<span class="stk" style="font-size:1.7em"><b>A</b><u></u><b>G</b></span>',
+  lock:'<div class="lockh"><span class="stk"><b>A</b><u></u><b>G</b></span><div>'+nm('ALEJANDRA GIL',1)+RL+'</div></div>'},
+ {n:'A | G en círculo',d:'El logo 5 (iniciales separadas) dentro de un aro. Se ve muy bien como foto de perfil.',av:15,
+  m:'<span class="mk ci pl" style="font-size:1.1em;width:3em;height:3em"><span style="display:inline-flex;align-items:center;gap:.25em;font-size:1.05em">A<i style="width:1px;height:1.1em;background:#F4EFE6;display:block"></i>G</span></span>',
+  lock:'<div class="lockh"><span class="mk ci pl" style="font-size:1.1em;width:3em;height:3em"><span style="display:inline-flex;align-items:center;gap:.25em;font-size:1.05em">A<i style="width:1px;height:1.1em;background:#F4EFE6;display:block"></i>G</span></span><div><div class="nm4">Alejandra Gil</div>'+RL+'</div></div>'},
+ {n:'Placa de bronce',d:'Como la placa de la puerta de un estudio: marco doble, monograma, nombre y profesión. Mucha presencia institucional.',av:12,
+  m:'<span class="plaque" style="padding:.7em .9em"><div class="ag" style="font-size:1.6em">AG</div></span>',
+  lock:'<div class="plaque"><div class="ag">AG</div><div class="hr"></div><div class="nm" style="font-size:.9em">ALEJANDRA GIL</div>'+RL+'</div>'},
+ {n:'Nombre con rombo',d:'Nombre y apellido separados por un rombo, con líneas finas a los lados. Elegante y muy usado en estudios internacionales.',av:13,
+  m:'<div style="text-align:center"><div class="hr" style="width:2.6em;margin:0 auto .5em"></div><span class="mk" style="font-size:1.7em;letter-spacing:.06em">AG</span><div class="hr" style="width:2.6em;margin:.5em auto 0"></div></div>',
+  lock:'<div class="lockv" style="gap:.6em"><div class="nm" style="font-size:1.05em;display:flex;align-items:center;gap:.7em">ALEJANDRA<span style="font-size:.5em;letter-spacing:0">◆</span>GIL</div><div style="display:flex;align-items:center;gap:.8em;width:100%"><div class="hr" style="flex:1"></div><div class="rl" style="margin:0">ABOGADA</div><div class="hr" style="flex:1"></div></div></div>'},
+ {n:'Laurel',d:'Corona de laureles alrededor del monograma: símbolo clásico de la justicia y la trayectoria.',av:1,
+  m:laurel('AG',78),
+  lock:'<div class="lockv">'+laurel('AG',92)+'<div style="text-align:center">'+nm('ALEJANDRA GIL',1)+RL+'</div></div>'},
+ {n:'Templo',d:'Frontón y columnas de línea fina. Dice «derecho» sin usar la balanza.',av:1,
+  m:temp(50),
+  lock:'<div class="lockv">'+temp(78)+'<div style="text-align:center">'+nm('ALEJANDRA GIL',1)+RL+'</div></div>'}
+];
+const CER=[
+ {n:'Serif suave',d:'Tipografía de trazo redondeado y cálido, en mayúscula y minúscula. Profesional pero amable.',av:1,
+  m:'<span class="fr" style="font-size:34px;color:#F4EFE6">Ag</span>',
+  lock:'<div class="lockv" style="gap:.2em"><div class="fr" style="font-size:2em;line-height:1.05">Alejandra Gil</div><div class="rl" style="letter-spacing:.3em">ABOGADA · FAMILIA · SUCESIONES</div></div>'},
+ {n:'Círculo de color',d:'Círculo beige macizo con las iniciales en redondeado y el nombre al lado. Simple y cercano.',av:1,
+  m:'<span class="nu" style="width:74px;height:74px;border-radius:50%;background:#D9C3A0;color:#16213A;display:flex;align-items:center;justify-content:center;font-size:28px">AG</span>',
+  lock:'<div class="lockh"><span class="nu" style="width:3.4em;height:3.4em;border-radius:50%;background:#D9C3A0;color:#16213A;display:flex;align-items:center;justify-content:center;font-size:1.2em">AG</span><div><div class="nu" style="font-size:1.35em;line-height:1.1">Alejandra<br>Gil</div><div class="rl" style="letter-spacing:.3em">ABOGADA</div></div></div>'},
+ {n:'Firma a mano',d:'Su nombre como firma manuscrita con un subrayado. Personal y humano: es «ella» la que atiende.',av:1,
+  m:'<span class="sg" style="font-size:40px;color:#F4EFE6">AG</span>',
+  lock:'<div class="lockv" style="gap:.1em"><div class="sg" style="font-size:2.1em;line-height:1;white-space:nowrap">Alejandra Gil</div><svg width="190" height="10" viewBox="0 0 190 10" fill="none" stroke="#D9C3A0" stroke-width="2" stroke-linecap="round"><path d="M4 6C40 1 90 9 186 3"/></svg><div class="rl" style="letter-spacing:.4em;margin-top:.6em">ABOGADA</div></div>'},
+ {n:'Burbuja de conversación',d:'Un globo de diálogo con las iniciales: la idea es «escribime, te respondo». Va con el canal de WhatsApp.',av:1,
+  m:BURB(64),
+  lock:'<div class="lockh">'+BURB(64)+'<div><div class="nu" style="font-size:1.35em;line-height:1.1">Alejandra<br>Gil</div><div class="rl" style="letter-spacing:.3em">ABOGADA</div></div></div>'},
+ {n:'Hogar',d:'Una casa de línea fina con las iniciales adentro: familia, vivienda, sucesiones. Transmite contención.',av:1,
+  m:CASA(66),
+  lock:'<div class="lockv" style="gap:.4em">'+CASA(84)+'<div style="text-align:center"><div class="fr" style="font-size:1.5em">Alejandra Gil</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Tres áreas',d:'Tres círculos superpuestos con los colores de las áreas (familia, civil y laboral, salud) y las iniciales al centro.',av:1,
+  m:VENN(70),
+  lock:'<div class="lockh">'+VENN(80)+'<div><div class="nu" style="font-size:1.3em;line-height:1.1">Alejandra<br>Gil</div><div class="rl" style="letter-spacing:.3em">ABOGADA</div></div></div>'},
+ {n:'Píldora de color',d:'Etiqueta redondeada beige con el nombre, estilo cartel. Muy visible en la grilla y amable.',av:1,
+  m:'<span class="nu" style="background:#D9C3A0;color:#16213A;border-radius:18px;padding:12px 14px;font-size:26px">AG</span>',
+  lock:'<div class="lockv" style="gap:.5em"><div class="nu" style="background:#D9C3A0;color:#16213A;border-radius:999px;padding:.55em 1.3em;font-size:1.2em">Alejandra Gil</div><div class="rl" style="letter-spacing:.4em">ABOGADA</div></div>'},
+ {n:'Minúsculas con punto',d:'Nombre todo en minúsculas con un punto de color y «.abogada», igual que el usuario de Instagram. Moderno y cercano.',av:1,
+  m:'<span class="nu" style="font-size:34px;color:#F4EFE6;letter-spacing:-.04em">ag<span style="color:#D8A7B1">.</span></span>',
+  lock:'<div class="nu" style="font-size:2em;letter-spacing:-.02em;line-height:1">alejandra gil<span style="color:#D8A7B1">.</span><span style="color:#8FAE94">abogada</span></div>'}
+];
+function card(i,x){const f=x.av==1?'':'font-size:'+(x.av||13)+'px';return '<div class="lg"><p class="cap"><b>Logo '+i+'.</b> '+x.n+'</p><div class="fila"><div class="lock"><div style="font-size:clamp(11px,3.5vw,17px)">'+x.lock+'</div></div><div class="av3"><div style="'+f+'">'+x.m+'</div></div></div><p class="nota2">'+x.d+'</p></div>';}
+
+
+const L=[
+ {n:'Sello cuadrado',d:'Monograma enmarcado, tipografía clásica con serif. Sobrio y atemporal, de estudio tradicional.',
+  m:'<span class="mk sq">AG</span>',
+  lock:'<div class="lockv"><span class="mk sq">AG</span><div style="text-align:center"><div class="nm">ALEJANDRA GIL</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Sello circular',d:'Doble aro con monograma en serif clásica. Recuerda a los sellos de los grandes estudios internacionales.',
+  m:'<span class="mk ci">AG</span>',
+  lock:'<div class="lockh"><span class="mk ci">AG</span><div><div class="nm2">Alejandra<br>Gil</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Solo nombre',d:'Sin símbolo: el nombre en mayúsculas espaciadas y una línea fina. Es lo más usado por las firmas globales.',
+  m:'<span class="mk" style="font-size:2em;letter-spacing:.06em">AG</span>',
+  lock:'<div class="lockv" style="gap:.55em;width:100%;max-width:300px"><div class="nm" style="font-size:1.15em">ALEJANDRA GIL</div><div class="hr"></div><div class="rl" style="margin:0">ABOGADA · DON TORCUATO</div></div>'},
+ {n:'Escudo',d:'Escudo simple con el monograma. Transmite institución y respaldo; es la opción más «heráldica».',
+  m:'<svg width="2.6em" height="3em" viewBox="0 0 52 60" fill="none" stroke="#F4EFE6" stroke-width="1.5" stroke-linejoin="round"><path d="M26 3 5 9v22c0 13 9 22 21 26 12-4 21-13 21-26V9z"/><path d="M26 8 9.5 12.6V31c0 10.6 7 18 16.5 21.6C35.500 49 42.500 41.600 42.500 31V12.600z" stroke-width=".7"/><text x="26" y="36" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="17" fill="#F4EFE6" stroke="none">AG</text></svg>',
+  lock:'<div class="lockv"><svg width="3.4em" height="3.9em" viewBox="0 0 52 60" fill="none" stroke="#F4EFE6" stroke-width="1.5" stroke-linejoin="round"><path d="M26 3 5 9v22c0 13 9 22 21 26 12-4 21-13 21-26V9z"/><path d="M26 8 9.5 12.6V31c0 10.6 7 18 16.5 21.6C35.500 49 42.500 41.600 42.500 31V12.600z" stroke-width=".7"/><text x="26" y="36" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="17" fill="#F4EFE6" stroke="none">AG</text></svg><div style="text-align:center"><div class="nm">ALEJANDRA GIL</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Iniciales separadas',d:'A | G separadas por una línea vertical, como las firmas con apellidos asociados. Muy editorial.',
+  m:'<span class="mk pl bar">A<i></i>G</span>',
+  lock:'<div class="lockh"><span class="mk pl bar">A<i></i>G</span><div style="border-left:1px solid rgba(244,239,230,.35);padding-left:.9em"><div class="nm4">Alejandra Gil</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Rombo',d:'Monograma dentro de un rombo fino. Más moderno, con aire de estudio corporativo.',
+  m:'<span class="mk di"><span>AG</span></span>',
+  lock:'<div class="lockh"><span class="mk di"><span>AG</span></span><div><div class="nm" style="font-size:1.1em">ALEJANDRA GIL</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Moderno con las áreas',d:'Sans geométrica en negrita y tres barras con los colores de las áreas (familia, civil y laboral, salud). Más actual y cercano.',
+  m:'<div><span class="mk mo">AG</span><div class="tres"><b style="background:#D9C3A0"></b><b style="background:#8FAE94"></b><b style="background:#D8A7B1"></b></div></div>',
+  lock:'<div class="lockh"><div><span class="mk mo">AG</span><div class="tres"><b style="background:#D9C3A0"></b><b style="background:#8FAE94"></b><b style="background:#D8A7B1"></b></div></div><div><div class="nm3">Alejandra<br>Gil</div><div class="rl">ABOGADA</div></div></div>'},
+ {n:'Balanza',d:'La balanza dibujada con trazo fino, junto al nombre en serif. Dice «derecho» de inmediato.',
+  m:'<svg width="3em" height="2.8em" viewBox="0 0 120 112" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="14" r="3"/><circle cx="60" cy="28" r="6"/><path d="M12 33.500Q36 28.500 54.400 28M65.600 28Q84 28.500 108 33.500M12 36 5.500 74M12 36 34.500 74M108 36 85.500 74M108 36 114.500 74M3 74H37A17 14 0 0 1 3 74ZM83 74H117A17 14 0 0 1 83 74ZM57.600 34 55.800 94M62.400 34 64.200 94M40 98H80V104H40Z"/></svg>',
+  lock:'<div class="lockv"><svg width="4.4em" height="4.1em" viewBox="0 0 120 112" fill="none" stroke="#F4EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="14" r="3"/><circle cx="60" cy="28" r="6"/><path d="M12 33.500Q36 28.500 54.400 28M65.600 28Q84 28.500 108 33.500M12 36 5.500 74M12 36 34.500 74M108 36 85.500 74M108 36 114.500 74M3 74H37A17 14 0 0 1 3 74ZM83 74H117A17 14 0 0 1 83 74ZM57.600 34 55.800 94M62.400 34 64.200 94M40 98H80V104H40Z"/></svg><div style="text-align:center"><div class="nm4" style="font-size:1.5em">Alejandra Gil</div><div class="rl">ABOGADA</div></div></div>'}
+];
+const BASE=[L[0],L[4]];
+let B0='<div class="ronda" id="r0" style="margin-top:28px">Logos 1 y 5 · Los favoritos de Alejandra</div><p class="sub">Son el punto de partida: las dos rondas de abajo son variaciones de estos dos.</p><div class="logos">'+[1,5].map((n,i)=>{const x=BASE[i];return '<div class="lg" style="border-color:#D9C3A0"><p class="cap"><b>Logo '+n+'.</b> '+x.n+(n==1?' · su primera opción':' · su segunda opción')+'</p><div class="fila"><div class="lock"><div style="font-size:clamp(11px,3.5vw,17px)">'+x.lock+'</div></div><div class="av2"><div class="mk2" style="font-size:12px">'+x.m+'</div></div></div><p class="nota2">'+x.d+'</p></div>'}).join('')+'</div>';
+let R=B0+'<div class="ronda" id="r2">Logos 9 a 16 · Estudio grande, más formal</div><p class="sub">Variaciones de los logos 1 (sello cuadrado) y 5 (iniciales separadas), pensadas como una gran firma.</p><div class="logos">'+USA.map((x,i)=>card(9+i,x)).join('')+'</div>';
+R+='<div class="ronda" id="r3">Logos 17 a 24 · Más cercanos a la gente</div><p class="sub">Más cálidos y con color, para quien llega con un problema personal. Siguen siendo serios.</p><div class="logos">'+CER.map((x,i)=>card(17+i,x)).join('')+'</div>';
+document.getElementById('out').innerHTML=R;
+</script>
+</body>
+</html>
