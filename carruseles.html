@@ -53,6 +53,12 @@ em{font-style:normal}
 .sw{position:sticky;top:0;z-index:5;background:#0B1120ee;padding:10px 0;margin:0 -18px;display:flex;gap:8px;justify-content:center;border-bottom:1px solid #243256}
 .sw button{font:600 14px Montserrat,sans-serif;color:#C9CFDC;background:#16213A;border:1px solid #3A4A72;border-radius:999px;padding:9px 16px;cursor:pointer}
 .sw button[aria-pressed=true]{background:#F4EFE6;color:#16213A;border-color:#F4EFE6}
+body.a .fam .ico,body.a .slide.fam svg.ico{stroke:var(--fam);opacity:.16}
+body.a .slide.civ svg.ico{stroke:var(--civ);opacity:.16}
+body.a .slide.amp svg.ico{stroke:var(--amp);opacity:.16}
+body.a .slide.fam .mono{border-color:var(--fam);color:var(--fam)}
+body.a .slide.civ .mono{border-color:var(--civ);color:var(--civ)}
+body.a .slide.amp .mono{border-color:var(--amp);color:var(--amp)}
 body.b .slide{border-color:transparent;color:#16213A}
 body.b .fam .slide,body.b .slide.fam{background:var(--fam)}
 body.b .slide.civ{background:var(--civ)}
@@ -63,6 +69,7 @@ body.b .slide .line{background:#16213A}
 body.b .slide .mono{border-color:#16213A;color:#16213A}
 body.b .slide svg.ico{stroke:#16213A;opacity:.12}
 body.b .slide .ico path{stroke:#16213A}
+body.a .grid div{color:#F4EFE6}body.c .grid div{border-bottom-color:#F4EFE6}
 body.b .grid div{color:#16213A;background:var(--c);border-bottom-color:transparent}
 .estilo-info{font-size:14px;color:#C9C3B8;text-align:center;margin:8px 0 0}
 </style>
@@ -71,12 +78,12 @@ body.b .grid div{color:#16213A;background:var(--c);border-bottom-color:transpare
 <main>
 <h1>Primeras 8 piezas para Instagram</h1>
 <p class="sub">Borrador para que las mires, Alejandra. Cada pieza es un carrusel: deslizá hacia el costado para ver todas las placas.</p>
-<div class="sw" role="group" aria-label="Elegir estilo"><button id="bA" aria-pressed="true">Estilo A · fondo azul</button><button id="bB" aria-pressed="false">Estilo B · fondo de color</button></div>
-<p class="estilo-info" id="einfo">Mirás las mismas 8 piezas en los dos estilos: tocá los botones de arriba para cambiar.</p>
+<div class="sw" role="group" aria-label="Elegir estilo"><button data-m="a" aria-pressed="true">A · azul con color</button><button data-m="b" aria-pressed="false">B · fondo de color</button><button data-m="c" aria-pressed="false">C · azul y blanco</button></div>
+<p class="estilo-info" id="einfo">Mirás las mismas 8 piezas en los tres estilos: tocá los botones de arriba para cambiar.</p>
 <div class="nota">
 <b>Qué hay que mirar:</b>
 <ol style="margin:8px 0 0;padding-left:20px">
-<li>¿Cuál de los dos estilos te gusta más (A azul, B color entero)? Podemos incluso mezclarlos.</li>
+<li>¿Cuál de los tres estilos te gusta más? Podemos incluso mezclarlos.</li>
 <li>¿Los textos suenan a vos? Marcame lo que cambiarías.</li>
 <li>¿Los datos jurídicos están bien para vos? Los verifiqué contra el Código Civil y Comercial y la Ley de Contrato de Trabajo, pero la que firma sos vos.</li>
 </ol>
@@ -155,9 +162,9 @@ const P=[
  f:'Ley de Contrato de Trabajo 20.744, art. 256.'}
 ];
 
-const bA=document.getElementById('bA'),bB=document.getElementById('bB');
-function est(b){document.body.classList.toggle('b',b);bA.setAttribute('aria-pressed',!b);bB.setAttribute('aria-pressed',b);try{history.replaceState(null,'',b?'#b':'#a')}catch(e){}}
-bA.onclick=()=>est(false);bB.onclick=()=>est(true);if(location.hash=='#b')est(true);
+const bs=[...document.querySelectorAll('.sw button')];
+function est(m){document.body.classList.remove('a','b','c');document.body.classList.add(m);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));try{history.replaceState(null,'','#'+m)}catch(e){}}
+bs.forEach(b=>b.onclick=()=>est(b.dataset.m));est(['a','b','c'].includes(location.hash.slice(1))?location.hash.slice(1):'a');
 const piezas=document.getElementById('piezas');
 const grilla=document.getElementById('grilla');
 P.forEach((p,i)=>{
