@@ -47,7 +47,6 @@ em{font-style:normal}
 .ig .n{font-weight:700}.ig .u{color:#8A93A8;font-size:14px}
 .ig pre{font-family:inherit;white-space:pre-wrap;margin:0;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
-.grid div{aspect-ratio:4/5;background:var(--noche);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Montserrat;font-weight:800;font-size:clamp(8px,2.3vw,12px);text-transform:uppercase;padding:6px;border-bottom:3px solid}
 .pend li{margin:6px 0}
 
 .sw{position:sticky;top:0;z-index:5;background:#0B1120ee;padding:10px 0;margin:0 -18px;display:flex;gap:8px;justify-content:center;border-bottom:1px solid #243256}
@@ -69,9 +68,9 @@ body.b .slide .line{background:#16213A}
 body.b .slide .mono{border-color:#16213A;color:#16213A}
 body.b .slide svg.ico{stroke:#16213A;opacity:.12}
 body.b .slide .ico path{stroke:#16213A}
-body.a .grid div{color:#F4EFE6}body.c .grid div{border-bottom-color:#F4EFE6}
-body.b .grid div{color:#16213A;background:var(--c);border-bottom-color:transparent}
 .estilo-info{font-size:14px;color:#C9C3B8;text-align:center;margin:8px 0 0}
+.grid .slide{flex:none;width:100%;border-radius:0;border:0;pointer-events:none}
+.grid .num{display:none}
 </style>
 </head>
 <body>
@@ -179,10 +178,10 @@ P.forEach((p,i)=>{
   h+='</div></div>';
   piezas.insertAdjacentHTML('beforeend',h);
   const col={fam:'#D9C3A0',civ:'#8FAE94',amp:'#D8A7B1'}[p.c];
-  grilla.insertAdjacentHTML('beforeend','<div style="border-color:'+col+'" data-c="'+col+'">'+p.t+'</div>');
+  
 });
 // la fuente en las placas con fuente general: se muestra en la última placa de contenido
-document.querySelectorAll('.grid div').forEach(d=>d.style.setProperty('--c',d.dataset.c));const bio='Familia · Sucesiones · Amparos de salud · Laboral\nDon Torcuato, Tigre y online\nCASI T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714\nWhatsApp 👇';
+document.querySelectorAll('#piezas .car').forEach(c=>{const m=c.querySelector('.slide').cloneNode(true);m.removeAttribute('role');m.setAttribute('aria-hidden','true');grilla.appendChild(m)});const bio='Familia · Sucesiones · Amparos de salud · Laboral\nDon Torcuato, Tigre y online\nCASI T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714\nWhatsApp 👇';
 document.getElementById('bio').textContent=bio;
 document.getElementById('biacount').textContent=bio.length+' de 150 caracteres';
 </script>
