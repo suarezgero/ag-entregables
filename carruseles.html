@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandra Gil · Primeras 8 piezas (borrador)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#16213A;--hueso:#F4EFE6;--fam:#D9C3A0;--civ:#8FAE94;--amp:#D8A7B1}
+*{box-sizing:border-box}
+body{margin:0;background:#0B1120;color:var(--hueso);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3,.tag,.t{font-family:Montserrat,system-ui,sans-serif}
+h1{font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.15;margin:0 0 10px}
+h2{font-size:20px;margin:48px 0 4px}
+p{margin:0 0 12px}.sub{color:#C9C3B8}
+.nota{background:#1A2644;border:1px solid #2C3A5E;border-radius:12px;padding:14px 16px;margin:18px 0;color:#DDD8CD;font-size:15px}
+.pieza{margin:34px 0 8px}
+.pieza h3{font-size:16px;margin:0 0 8px;font-weight:600;color:#C9CFDC}
+.pieza h3 b{color:var(--hueso)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{height:6px}.car::-webkit-scrollbar-thumb{background:#2C3A5E;border-radius:3px}
+.slide{flex:0 0 min(86vw,420px);aspect-ratio:4/5;scroll-snap-align:center;background:var(--noche);border-radius:10px;position:relative;overflow:hidden;padding:9% 9% 14%;display:flex;flex-direction:column;justify-content:center;container-type:inline-size;border:1px solid #243256}
+.slide svg.ico{position:absolute;right:-8%;bottom:-6%;width:70%;opacity:.07;pointer-events:none}
+.tag{position:absolute;top:6.5%;left:9%;font-size:3.2cqw;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
+.num{position:absolute;top:6.5%;right:9%;font-size:3.2cqw;color:#8A93A8;font-family:Montserrat,sans-serif}
+.t{font-weight:800;text-transform:uppercase;line-height:1.12;font-size:9.2cqw;margin:0 0 4cqw}
+.portada .t{font-size:11cqw}
+.q{font-size:5.4cqw;font-weight:400;line-height:1.35;color:#E6E0D3}
+.line{height:2px;width:22cqw;margin:0 0 5cqw}
+.cuerpo{font-size:5cqw;line-height:1.42;color:#EAE5D9;margin:0}
+.cuerpo b{color:#fff}
+.cuerpo + .cuerpo{margin-top:3.4cqw}
+.fuente{position:absolute;left:9%;right:20%;bottom:6.5%;font-size:3.3cqw;color:#A9B1C4;line-height:1.3}
+.mono{position:absolute;right:6%;bottom:5%;width:11cqw;height:11cqw;border:1.5px solid var(--hueso);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:600;font-size:4cqw;letter-spacing:.04em}
+.cierre .t{font-size:8cqw}
+.aviso{font-size:3.9cqw;color:#CFC9BC;margin-top:4cqw;line-height:1.4}
+.fam .tag,.fam .q em{color:var(--fam)}.fam .line{background:var(--fam)}
+.civ .tag,.civ .q em{color:var(--civ)}.civ .line{background:var(--civ)}
+.amp .tag,.amp .q em{color:var(--amp)}.amp .line{background:var(--amp)}
+em{font-style:normal}
+.perfil{display:grid;gap:18px;grid-template-columns:1fr;margin-top:12px}
+.ig{background:#101830;border:1px solid #243256;border-radius:14px;padding:18px}
+.ig .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.av{width:68px;height:68px;border:2px solid var(--hueso);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:600;background:var(--noche)}
+.ig .n{font-weight:700}.ig .u{color:#8A93A8;font-size:14px}
+.ig pre{font-family:inherit;white-space:pre-wrap;margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
+.grid div{aspect-ratio:4/5;background:var(--noche);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Montserrat;font-weight:800;font-size:clamp(8px,2.3vw,12px);text-transform:uppercase;padding:6px;border-bottom:3px solid}
+.pend li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Primeras 8 piezas para Instagram</h1>
+<p class="sub">Borrador para que las mires, Alejandra. Cada pieza es un carrusel: deslizá hacia el costado para ver todas las placas.</p>
+<div class="nota">
+<b>Qué hay que mirar:</b>
+<ol style="margin:8px 0 0;padding-left:20px">
+<li>¿Los colores y el diseño te gustan así?</li>
+<li>¿Los textos suenan a vos? Marcame lo que cambiarías.</li>
+<li>¿Los datos jurídicos están bien para vos? Los verifiqué contra el Código Civil y Comercial y la Ley de Contrato de Trabajo, pero la que firma sos vos.</li>
+</ol>
+</div>
+
+<div id="piezas"></div>
+
+<h2>Cómo se vería el perfil</h2>
+<p class="sub">Nombre visible: <b>Alejandra Gil | Abogada</b> · usuario <b>@alejandragil.abogada</b></p>
+<div class="perfil">
+ <div class="ig">
+  <div class="top"><div class="av">AG</div><div><div class="n">Alejandra Gil | Abogada</div><div class="u">@alejandragil.abogada</div></div></div>
+<pre id="bio"></pre>
+  <div class="u" style="margin-top:8px" id="biacount"></div>
+  <div class="grid" id="grilla"></div>
+ </div>
+</div>
+<div class="nota">La matrícula federal (T°712 F°714) va en la bio, junto a las otras dos. Horario (lunes a viernes de 10 a 17 h, con turno previo) y dirección van en el perfil de WhatsApp Business y en Google, donde hay más espacio.</div>
+</main>
+
+<script>
+const ICO='<svg class="ico" viewBox="0 0 100 100" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"><path d="M50 10v72M30 82h40M50 18L18 30M50 18l32 12M18 30l-10 26a14 10 0 0 0 20 0zM82 30l-10 26a14 10 0 0 0 20 0z"/></svg>';
+const CIERRE='Información general: cada caso requiere un análisis particular. Consultas por WhatsApp (link en la bio).';
+// cada pieza: area (clase de color), etiqueta, título, pregunta, placas [texto(s)], fuente
+const P=[
+{c:'fam',a:'Familia',t:'Divorcio hoy',q:'¿Hace falta que el otro esté de acuerdo?',
+ s:[['No hace falta el acuerdo del otro.','Desde 2015 el divorcio puede pedirlo uno solo o los dos juntos.'],
+    ['No hay que esperar un plazo ni explicar los motivos.','No se discute quién tuvo la culpa: la ley ya no lo pide.'],
+    ['Lo que sí hay que presentar: una propuesta.','Se llama <b>propuesta reguladora</b> y dice cómo se organiza la vida después de separarse: vivienda, bienes, cuidado de los hijos, alimentos y compensaciones económicas.'],
+    ['Si no se ponen de acuerdo en la propuesta, ¿no hay divorcio?','Sí hay. La falta de acuerdo no frena el divorcio: esos puntos los resuelve el juez.']],
+ f:'Código Civil y Comercial, arts. 437, 438 y 439.'},
+{c:'fam',a:'Familia',t:'Cuota alimentaria',q:'¿Hasta qué edad corresponde?',
+ s:[['Hasta los 21 años.','La obligación de ambos progenitores de alimentar a sus hijos llega hasta esa edad, no hasta los 18.'],
+    ['Alimentos es más que comida.','Incluye vivienda, vestimenta, salud, educación y recreación.'],
+    ['Hasta los 25, si estudia.','Un hijo mayor de 21 que estudia o se capacita puede seguir recibiendo alimentos hasta los 25 años, si eso le impide mantenerse solo.'],
+    ['Cuando no corresponde seguir.','Si el hijo mayor de edad tiene recursos suficientes para mantenerse solo, la obligación puede terminar.']],
+ f:'Código Civil y Comercial, arts. 658, 659 y 663.'},
+{c:'fam',a:'Familia',t:'Bienes en un divorcio',q:'¿Qué se divide y qué no?',
+ s:[['Hay dos clases de bienes.','En el matrimonio, la ley distingue entre bienes <b>propios</b> y bienes <b>gananciales</b>.'],
+    ['Propios: no se dividen.','Los que cada uno tenía antes de casarse, y los que recibió por herencia o donación (aunque sea durante el matrimonio).'],
+    ['Gananciales: se dividen.','Los que se compraron durante el matrimonio con el trabajo de cualquiera de los dos. Se reparten por mitades.'],
+    ['Ojo: depende del régimen.','Un acuerdo firmado ante escribano puede elegir la separación de bienes: antes de casarse, o después de un año de matrimonio. Con ese acuerdo cada uno conserva lo suyo. Sin él, rige la comunidad.']],
+ f:'Código Civil y Comercial, arts. 446, 449, 463, 464, 465 y 498.'},
+{c:'civ',a:'Civil',t:'Sucesión',q:'¿Qué es y cuándo se inicia?',
+ s:[['Es el trámite para recibir lo que dejó una persona fallecida.','Se hace ante un juez e identifica quiénes son los herederos y qué bienes hay.'],
+    ['Cuándo se inicia.','Cuando hay bienes o derechos que pasar a nombre de los herederos: una casa, un auto, cuentas bancarias.'],
+    ['Qué se suele reunir.','El acta de defunción del fallecido, las partidas que prueban el vínculo y los datos de los bienes.'],
+    ['Cómo termina.','El juez declara quiénes son los herederos y, con eso, se pueden transferir los bienes.']],
+ f:'Código Civil y Comercial, arts. 2277, 2335 y 2337.'},
+{c:'civ',a:'Civil',t:'Herederos',q:'¿Quiénes heredan si no hay testamento?',
+ s:[['La ley fija un orden.','Quien está en un grupo desplaza al siguiente.'],
+    ['1° Los hijos.','Si un hijo ya falleció, heredan sus propios hijos (los nietos). El cónyuge hereda igual que cada hijo, pero no sobre los bienes gananciales del fallecido.'],
+    ['2° Los padres.','Si no hay hijos ni nietos, heredan los padres u otros ascendientes. Con ellos también concurre el cónyuge.'],
+    ['3° El cónyuge, solo.','Si no hay hijos ni padres. Si no hay ninguno de los anteriores, heredan los parientes más cercanos primero: hermanos y sobrinos antes que tíos o primos (hasta el cuarto grado).'],
+    ['Casados, divorciados y convivientes.','Quien se divorció no hereda como cónyuge. Quien convive sin casarse no figura entre los herederos que fija la ley, aunque puede tener derecho a seguir viviendo hasta 2 años en la casa común, si cumple los requisitos.']],
+ f:'Código Civil y Comercial, arts. 2424 y siguientes (sucesión sin testamento), 2433, 2437 y 527.'},
+{c:'amp',a:'Amparos de salud',t:'Amparo de salud',q:'¿Qué es y cuándo se usa?',
+ s:[['Es un reclamo ante el juez.','Sirve cuando se niega o se demora algo que protege tu salud. Es un trámite pensado para ser más breve que un juicio común; los tiempos dependen de cada caso.'],
+    ['Cuándo se usa.','Cuando tu obra social o prepaga no cubre un tratamiento, medicamento o cirugía que te indicó tu médico.'],
+    ['En qué se diferencia.','Es una vía más directa que un juicio común. Cuando hay urgencia médica, se puede pedir además una orden provisoria del juez.'],
+    ['No es para todos los casos.','Cada situación se analiza: hay que ver la indicación médica y la respuesta de la cobertura.']],
+ f:'Constitución Nacional, art. 43 (el amparo procede también contra particulares).'},
+{c:'amp',a:'Amparos de salud',t:'Te negaron una cobertura',q:'¿Qué conviene reunir?',
+ s:[['Pedí la negativa por escrito.','Una respuesta por mail, carta o la plataforma de la obra social o prepaga sirve más que un “no” de palabra.'],
+    ['La indicación de tu médico.','Orden o receta, con el nombre del tratamiento o medicamento, y un informe de por qué lo indica.'],
+    ['Tus reclamos.','Guardá los números de reclamo, los mails y los mensajes que mandaste a la cobertura.'],
+    ['Y los datos de tu cobertura.','Credencial y comprobante de pago al día.'],
+    ['Importante.','Primero escribime por WhatsApp para coordinar la consulta. Los documentos de salud los revisamos ahí: no los mandes por mensaje.']],
+ f:''},
+{c:'civ',a:'Laboral',t:'Despido',q:'¿Qué documentación conviene guardar?',
+ s:[['Recibos de sueldo.','Todos los que tengas, y también las transferencias o comprobantes de pagos que hayas recibido.'],
+    ['Todo lo que hablaron por escrito.','Telegramas, cartas documento, mails y chats con tu empleador o tu jefe.'],
+    ['Datos de tu registración.','Si estabas en blanco o no: tu alta y los aportes se pueden ver en ARCA.'],
+    ['Datos de tu trabajo.','Contrato, horarios, tareas, fecha de ingreso y de egreso, y el certificado de trabajo si te lo dieron.'],
+    ['Hay un plazo para reclamar: 2 años.','Pasado ese plazo, se pierde el derecho a reclamar. Si tenés dudas, consultalo.']],
+ f:'Ley de Contrato de Trabajo 20.744, art. 256.'}
+];
+
+const piezas=document.getElementById('piezas');
+const grilla=document.getElementById('grilla');
+P.forEach((p,i)=>{
+  const total=p.s.length+2;
+  let h='<div class="pieza"><h3><b>'+(i+1)+'.</b> '+p.t+' <span style="color:#8A93A8">· '+p.a+'</span></h3><div class="car" role="list">';
+  // portada
+  h+='<div class="slide portada '+p.c+'" role="listitem" aria-label="Portada: '+p.t+'. '+p.q+'">'+ICO+'<div class="tag">'+p.a+'</div><div class="num">1/'+total+'</div><h4 class="t" style="margin-top:0">'+p.t+'</h4><div class="line"></div><div class="q"><em>'+p.q+'</em></div><div class="mono">AG</div></div>';
+  p.s.forEach((s,j)=>{
+    h+='<div class="slide '+p.c+'" role="listitem">'+ICO+'<div class="tag">'+p.a+'</div><div class="num">'+(j+2)+'/'+total+'</div><h4 class="t">'+s[0]+'</h4><div class="line"></div><p class="cuerpo">'+s[1]+'</p>'+(p.f&&j==p.s.length-1?'<div class="fuente">'+p.f+'</div>':'')+'<div class="mono">AG</div></div>';
+  });
+  h+='<div class="slide cierre '+p.c+'" role="listitem">'+ICO+'<div class="tag">'+p.a+'</div><div class="num">'+total+'/'+total+'</div><h4 class="t">¿Tenés una consulta?</h4><div class="line"></div><p class="cuerpo">Escribime por <b>WhatsApp</b>: el link está en mi bio.</p><p class="aviso">'+CIERRE.split(' Consultas')[0]+'</p><div class="fuente" style="right:22%">Alejandra Gil | Abogada<br>San Isidro T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714</div><div class="mono">AG</div></div>';
+  h+='</div></div>';
+  piezas.insertAdjacentHTML('beforeend',h);
+  const col={fam:'#D9C3A0',civ:'#8FAE94',amp:'#D8A7B1'}[p.c];
+  grilla.insertAdjacentHTML('beforeend','<div style="border-color:'+col+'">'+p.t+'</div>');
+});
+// la fuente en las placas con fuente general: se muestra en la última placa de contenido
+const bio='Familia · Sucesiones · Amparos de salud · Laboral\nDon Torcuato, Tigre y online\nCASI T°35 F°125 · CPACF T°53 F°437 · Fed. T°712 F°714\nWhatsApp 👇';
+document.getElementById('bio').textContent=bio;
+document.getElementById('biacount').textContent=bio.length+' de 150 caracteres';
+</script>
+</body>
+</html>
